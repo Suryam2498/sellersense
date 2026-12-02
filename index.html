@@ -8,202 +8,470 @@
 <meta property="og:title" content="SellerSense | True profit for Meesho and Flipkart sellers">
 <meta property="og:description" content="Know what each order really earned. Pilot open for sellers in Vizag, Vijayawada and Hyderabad.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#0b1220">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Cpath d='M16 44l12-14 8 8 14-18' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-:root{--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--bg:#ffffff;--soft:#f1f5f9;--brand:#0f766e;--brand-dark:#115e59;--accent:#f59e0b}
+:root{
+  --navy:#0b1220;--navy2:#111b30;--ink:#0f172a;--muted:#5b6678;--line:#e6eaf0;--bg:#fff;--soft:#f6f8fb;
+  --brand:#0f766e;--brand2:#14b8a6;--accent:#f59e0b;--bad:#dc2626;--good:#059669;
+  --pat-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%0A%3Cg transform='translate(14,14)'%3E%3Cpath d='M0 14L16 6L32 14V32L16 40L0 32Z'/%3E%3Cpath d='M0 14L16 22L32 14M16 22V40'/%3E%3C/g%3E%0A%3Cg transform='translate(104,10) rotate(12 20 20)'%3E%3Cpath d='M0 6h22l14 14L20 36L4 20Z'/%3E%3Ccircle cx='11' cy='13' r='2'/%3E%3C/g%3E%0A%3Cg transform='translate(12,100)'%3E%3Cpath d='M0 4h8l6 22h26l6-16H12'/%3E%3Ccircle cx='18' cy='34' r='3'/%3E%3Ccircle cx='36' cy='34' r='3'/%3E%3C/g%3E%0A%3Cg transform='translate(100,100)'%3E%3Crect x='0' y='4' width='28' height='22' rx='2'/%3E%3Cpath d='M28 12h12l8 8v6H28'/%3E%3Ccircle cx='10' cy='30' r='4'/%3E%3Ccircle cx='38' cy='30' r='4'/%3E%3C/g%3E%0A%3Cg transform='translate(66,64)'%3E%3Cpath d='M4 10A12 12 0 1 1 6 24'/%3E%3Cpath d='M4 2v8h8'/%3E%3C/g%3E%0A%3Cg transform='translate(144,62)'%3E%3Cpath d='M0 0h18M0 8h18M3 0c12 0 12 16 0 16h-1l12 14'/%3E%3C/g%3E%0A%3C/svg%3E");--pat-light:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none' stroke='%230f766e' stroke-opacity='0.055' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%0A%3Cg transform='translate(14,14)'%3E%3Cpath d='M0 14L16 6L32 14V32L16 40L0 32Z'/%3E%3Cpath d='M0 14L16 22L32 14M16 22V40'/%3E%3C/g%3E%0A%3Cg transform='translate(104,10) rotate(12 20 20)'%3E%3Cpath d='M0 6h22l14 14L20 36L4 20Z'/%3E%3Ccircle cx='11' cy='13' r='2'/%3E%3C/g%3E%0A%3Cg transform='translate(12,100)'%3E%3Cpath d='M0 4h8l6 22h26l6-16H12'/%3E%3Ccircle cx='18' cy='34' r='3'/%3E%3Ccircle cx='36' cy='34' r='3'/%3E%3C/g%3E%0A%3Cg transform='translate(100,100)'%3E%3Crect x='0' y='4' width='28' height='22' rx='2'/%3E%3Cpath d='M28 12h12l8 8v6H28'/%3E%3Ccircle cx='10' cy='30' r='4'/%3E%3Ccircle cx='38' cy='30' r='4'/%3E%3C/g%3E%0A%3Cg transform='translate(66,64)'%3E%3Cpath d='M4 10A12 12 0 1 1 6 24'/%3E%3Cpath d='M4 2v8h8'/%3E%3C/g%3E%0A%3Cg transform='translate(144,62)'%3E%3Cpath d='M0 0h18M0 8h18M3 0c12 0 12 16 0 16h-1l12 14'/%3E%3C/g%3E%0A%3C/svg%3E");--r:16px;--shadow:0 1px 2px rgba(15,23,42,.06),0 12px 32px rgba(15,23,42,.08);
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Telugu",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-a{color:var(--brand)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
-.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+body{margin:0;font-family:Inter,"SF Pro Text",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Telugu",sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+@media(min-width:1600px){.wrap{max-width:1240px}}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+h1,h2,h3{letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:8px 0 14px}
+.sub{color:var(--muted);font-size:18px;max-width:640px;margin:0}
+section{padding:88px 0;background-image:var(--pat-light);background-size:180px 180px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.82);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff;text-decoration:none}
 .logo svg{width:28px;height:28px}
-.nav-r{display:flex;align-items:center;gap:14px}
-.nav a.link{color:var(--muted);text-decoration:none;font-size:14px}
-.lang{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--ink)}
-.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;border:0;border-radius:10px;padding:13px 22px;font-size:16px;font-weight:600;cursor:pointer}
-.btn:hover{background:var(--brand-dark)}
-.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
-.hero{padding:64px 0 48px;background:linear-gradient(180deg,#f0fdfa 0,#fff 100%)}
-.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 16px;max-width:760px}
-.hero p.lead{font-size:19px;color:var(--muted);max-width:680px;margin:0 0 28px}
+.menu{display:flex;gap:26px}
+.menu a{color:#b6c2d6;text-decoration:none;font-size:14.5px;font-weight:500}
+.menu a:hover{color:#fff}
+.nav-r{display:flex;align-items:center;gap:12px}
+.lang{border:1px solid rgba(255,255,255,.22);background:transparent;border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer;color:#dbe4f3}
+.lang:hover{background:rgba(255,255,255,.08)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand2);color:#04211e;text-decoration:none;border:0;border-radius:10px;padding:12px 20px;font-size:15.5px;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(20,184,166,.35)}
+.btn.sm{padding:9px 16px;font-size:14px}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{box-shadow:0 8px 22px rgba(15,23,42,.25)}
+.btn.ghost{background:transparent;color:#e8eefb;border:1px solid rgba(255,255,255,.28)}
+.btn.ghost:hover{background:rgba(255,255,255,.08);box-shadow:none}
+.btn.outline{background:#fff;color:var(--ink);border:1px solid #cfd6e2}
+.btn.outline:hover{box-shadow:var(--shadow)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 520px at 80% -10%,rgba(20,184,166,.30),transparent 60%),radial-gradient(900px 480px at 0% 20%,rgba(99,102,241,.24),transparent 60%),var(--pat-dark),var(--navy);background-size:auto,auto,180px 180px,auto;color:#fff;padding:84px 0 84px}
+.hero:after{content:'';position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,transparent,rgba(11,18,32,.9));pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.float{display:none;position:absolute;z-index:1;width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(4px);place-items:center;color:#5eead4;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.float svg{width:28px;height:28px}
+.f1{left:3%;top:20%;transform:rotate(-8deg)}.f2{left:5.5%;top:64%;transform:rotate(7deg);color:#fbbf24}.f3{right:2.5%;top:12%;transform:rotate(9deg);color:#a5b4fc}.f4{right:4.5%;bottom:14%;transform:rotate(-7deg)}
+@media(min-width:1380px){.float{display:grid}}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#d6e2f5;border-radius:999px;padding:6px 14px;font-size:13px;margin-bottom:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--brand2);box-shadow:0 0 0 4px rgba(20,184,166,.25)}
+.hero h1{font-size:clamp(36px,5.4vw,60px);line-height:1.05;margin:0 0 20px;font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#5eead4,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:19px;color:#b9c6dc;margin:0 0 30px;max-width:540px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.note{font-size:13px;color:var(--muted);margin-top:14px}
-.badge{display:inline-block;background:#fef3c7;color:#92400e;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;margin-bottom:16px}
-section{padding:56px 0}
-section.alt{background:var(--soft)}
-h2{font-size:clamp(24px,3.5vw,32px);margin:0 0 12px}
-.sub{color:var(--muted);max-width:700px;margin:0 0 32px}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
-.card h3{margin:0 0 8px;font-size:18px}
-.card p{margin:0;color:var(--muted);font-size:15px}
-.num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;align-items:center;justify-content:center;font-weight:700;margin-bottom:10px}
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
-th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-tr:last-child td{border-bottom:0}
-.two{display:grid;gap:32px;grid-template-columns:1fr 1fr}
-@media(max-width:800px){.two{grid-template-columns:1fr}.nav a.link{display:none}}
-form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
-label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:1px}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;margin-top:16px}
-.check input{width:auto;margin-top:4px}
-.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 14px;font-size:14px;color:#78350f;margin-top:16px}
+.hero .fine{margin-top:18px;font-size:13px;color:#8b9bb4}
+.trust{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;color:#b9c6dc;font-size:14px}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust svg{width:16px;height:16px;color:var(--brand2)}
+
+/* dashboard mockup */
+.mock{background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.1);overflow:hidden;transform:perspective(1400px) rotateY(-6deg) rotateX(2deg)}
+.mock-bar{display:flex;align-items:center;gap:6px;padding:12px 16px;background:#f3f5f9;border-bottom:1px solid var(--line)}
+.mock-bar i{width:10px;height:10px;border-radius:50%;background:#d6dbe5;display:block}
+.mock-bar b{margin-left:10px;font-size:12px;color:#6b7686;font-weight:600}
+.mock-body{padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi small{display:block;color:var(--muted);font-size:11px}
+.kpi strong{font-size:20px;letter-spacing:-.02em}
+.kpi .up{color:var(--good)}.kpi .dn{color:var(--bad)}
+.mtable{width:100%;border-collapse:collapse;font-size:12.5px}
+.mtable th{text-align:left;color:var(--muted);font-weight:600;font-size:11px;padding:6px 6px;border-bottom:1px solid var(--line)}
+.mtable td{padding:9px 6px;border-bottom:1px solid #f0f2f6}
+.mtable td.num,.mtable th.num{text-align:right}
+.tag{display:inline-block;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700}
+.tag.good{background:#dcfce7;color:#166534}.tag.bad{background:#fee2e2;color:#991b1b}.tag.mid{background:#fef3c7;color:#92400e}
+.bar{height:6px;border-radius:3px;background:#eef1f6;overflow:hidden;min-width:70px}
+.bar span{display:block;height:100%;border-radius:3px}
+.samplenote{font-size:11px;color:#8b95a5;padding:0 18px 14px}
+
+/* logos / strip */
+.strip{background:var(--soft);border-bottom:1px solid var(--line);padding:30px 0}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:center;color:#6b7686;font-size:14px}
+.strip b{color:var(--ink)}
+
+/* problem / waterfall */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.wf{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+.wf h3{margin:0 0 4px;font-size:16px}
+.wf .cap{font-size:12px;color:var(--muted);margin-bottom:16px}
+.row{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;font-size:13.5px;padding:7px 0}
+.row .t{height:22px;background:#f1f4f9;border-radius:6px;position:relative}
+.row .t span{position:absolute;top:0;height:100%;border-radius:6px}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.row.total{border-top:1px dashed #cfd6e2;margin-top:6px;padding-top:14px;font-weight:800}
+.neg{color:var(--bad)}.pos{color:var(--good)}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:44px}
+.cell{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .2s,transform .2s}
+.cell:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}
+.ico{width:42px;height:42px;border-radius:12px;background:#e6fffb;color:var(--brand);display:grid;place-items:center}
+.ico svg{width:22px;height:22px}
+.cell h3{margin:6px 0 0;font-size:19px}
+.cell p{margin:0;color:var(--muted);font-size:15px}
+.mini{margin-top:auto;padding-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:5px 12px;font-size:12.5px;color:#334155}
+
+/* steps */
+.alt{background-color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;position:relative}
+.step{padding:0 26px 0 0}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:16px;position:relative;z-index:1}
+.steps:before{content:"";position:absolute;top:22px;left:22px;right:22px;height:2px;background:linear-gradient(90deg,var(--ink),#cbd5e1)}
+.step h3{margin:0 0 8px;font-size:19px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+/* brands dark */
+.dark{background-color:var(--navy);background-image:var(--pat-dark);color:#fff}
+.dark .sub{color:#b9c6dc}
+.dark .eyebrow{color:#5eead4}
+.score{background:var(--navy2);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:22px}
+.score h3{margin:0 0 14px;font-size:15px;color:#cfd9ea;font-weight:600}
+.sr{display:grid;grid-template-columns:130px 1fr 36px;gap:12px;align-items:center;font-size:13px;color:#cfd9ea;padding:6px 0}
+.sr .t{height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.sr .t span{display:block;height:100%;background:linear-gradient(90deg,#14b8a6,#818cf8)}
+.sr b{text-align:right;color:#fff}
+.score .fine{font-size:11.5px;color:#8b9bb4;margin-top:12px}
+
+/* fit table */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+.fitcard{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:#fff}
+.fitcard h3{margin:0 0 12px;font-size:17px}
+.fitcard ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+.fitcard li{display:flex;gap:10px;align-items:flex-start}
+.fitcard svg{flex:none;width:18px;height:18px;margin-top:3px}
+.yes svg{color:var(--good)}.no svg{color:#94a3b8}
+
+/* form */
+.formwrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.perks{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.perks li{display:flex;gap:12px;color:var(--muted);font-size:15.5px}
+.perks svg{flex:none;width:20px;height:20px;color:var(--brand);margin-top:3px}
+form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+label{display:block;font-weight:600;font-size:13.5px;margin:14px 0 6px}
+input,select{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--brand2);outline-offset:1px;border-color:transparent}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13.5px;margin-top:16px;color:var(--muted)}
+.check input{width:auto;margin-top:3px}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 14px;font-size:13px;color:#78350f;margin-top:16px}
 .hp{position:absolute;left:-9999px}
-details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:600}
-details p{margin:10px 0 0;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:32px 0;font-size:13px;color:var(--muted)}
-footer a{color:var(--muted);margin-right:14px}
-.fine{max-width:760px;margin-top:12px}
+form .btn{width:100%;justify-content:center;margin-top:18px;background:var(--brand);color:#fff}
+
+/* faq */
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:22px;color:var(--muted);line-height:1}
+details[open] summary:after{content:"\2212"}
+details p{margin:0 0 18px;color:var(--muted)}
+
+/* cta band + footer */
+.band{background:linear-gradient(135deg,#0f766e,#115e59 55%,#0b1220);color:#fff;border-radius:24px;padding:56px 40px;text-align:center}
+.band h2{margin:0 0 12px}
+.band p{color:#c7f3ee;margin:0 auto 26px;max-width:560px}
+footer{background:var(--navy);color:#9fb0c8;padding:56px 0 32px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;margin:0 0 12px;font-size:14px}
+footer a{display:block;color:#9fb0c8;text-decoration:none;margin-bottom:8px}
+footer a:hover{color:#fff}
+.legal{border-top:1px solid rgba(255,255,255,.1);margin-top:36px;padding-top:22px;font-size:12.5px;color:#7f90aa;max-width:880px}
+
+@media(max-width:960px){
+  .hero-grid,.two,.formwrap{grid-template-columns:1fr}
+  .mock{transform:none}
+  .bento{grid-template-columns:1fr 1fr}.c2,.c3,.c4{grid-column:span 2}
+  .steps{grid-template-columns:1fr;gap:28px}.steps:before{display:none}
+  .fit,.fgrid{grid-template-columns:1fr 1fr}
+  .menu{display:none}
+}
+@media(max-width:600px){
+  section{padding:64px 0}
+  .bento,.fit,.fgrid,.grid2{grid-template-columns:1fr}.c2,.c3,.c4{grid-column:auto}
+  .row{grid-template-columns:110px 1fr 58px}
+  .nav-r .btn{display:none}
+  .band{padding:40px 22px}
+}
 </style>
 </head>
 <body>
 <header>
 <div class="wrap nav">
 <a class="logo" href="#top" aria-label="SellerSense home">
-<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f766e"/><path d="M16 44l12-14 8 8 14-18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14b8a6"/><path d="M16 44l12-14 8 8 14-18" fill="none" stroke="#04211e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 SellerSense
 </a>
+<nav class="menu" aria-label="Main">
+<a href="#profit" data-en="Why profit" data-te="లాభం ఎందుకు">Why profit</a>
+<a href="#features" data-en="Features" data-te="ఫీచర్లు">Features</a>
+<a href="#how" data-en="How it works" data-te="ఎలా పనిచేస్తుంది">How it works</a>
+<a href="#brands" data-en="For brands" data-te="బ్రాండ్‌ల కోసం">For brands</a>
+<a href="#faq" data-en="FAQ" data-te="ప్రశ్నలు">FAQ</a>
+</nav>
 <div class="nav-r">
-<a class="link" href="#how" data-en="How it works" data-te="ఎలా పనిచేస్తుంది">How it works</a>
-<a class="link" href="#brands" data-en="For brands" data-te="బ్రాండ్‌ల కోసం">For brands</a>
-<a class="link" href="#faq" data-en="FAQ" data-te="ప్రశ్నలు">FAQ</a>
 <button class="lang" id="langBtn" type="button" aria-label="Switch language">తెలుగు</button>
-<a class="btn" href="#join" data-en="Join the pilot" data-te="పైలట్‌లో చేరండి">Join the pilot</a>
+<a class="btn sm" href="#join" data-en="Join the pilot" data-te="పైలట్‌లో చేరండి">Join the pilot</a>
 </div>
 </div>
 </header>
 
 <main id="top">
+<!-- HERO -->
 <div class="hero">
-<div class="wrap">
-<span class="badge" data-en="Pilot opening soon: Vizag, Vijayawada, Hyderabad" data-te="పైలట్ త్వరలో: వైజాగ్, విజయవాడ, హైదరాబాద్">Pilot opening soon: Vizag, Vijayawada, Hyderabad</span>
-<h1 data-en="Know what each order really earned." data-te="ప్రతి ఆర్డర్‌కు మీకు నిజంగా ఎంత లాభం వచ్చిందో తెలుసుకోండి.">Know what each order really earned.</h1>
-<p class="lead" data-en="For Meesho and Flipkart sellers: see true profit per SKU after commission, shipping, returns and ads, find loss-making products, and spot deductions you may be able to claim back." data-te="మీషో, ఫ్లిప్‌కార్ట్ సెల్లర్ల కోసం: కమిషన్, షిప్పింగ్, రిటర్న్స్, యాడ్స్ తర్వాత ప్రతి SKU పై నిజమైన లాభం, నష్టాల్లో ఉన్న ప్రొడక్ట్‌లు, తిరిగి క్లెయిమ్ చేయగల మినహాయింపులు తెలుసుకోండి.">For Meesho and Flipkart sellers: see true profit per SKU after commission, shipping, returns and ads, find loss-making products, and spot deductions you may be able to claim back.</p>
+<div class="float f1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div><div class="float f2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9h8v8l-9 9z"/><circle cx="15.5" cy="8.5" r="1.5"/></svg></div><div class="float f3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="12" height="10" rx="1"/><path d="M14 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><div class="float f4" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h3l3 12h9l2-8H7"/><circle cx="10" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg></div>
+<div class="wrap hero-grid">
+<div>
+<span class="pill"><span class="dot"></span><span data-en="Pilot opening soon in Vizag, Vijayawada and Hyderabad" data-te="పైలట్ త్వరలో: వైజాగ్, విజయవాడ, హైదరాబాద్‌లో">Pilot opening soon in Vizag, Vijayawada and Hyderabad</span></span>
+<h1><span data-en="Know what each order" data-te="ప్రతి ఆర్డర్‌కు">Know what each order</span> <em data-en="really earned." data-te="నిజంగా వచ్చిన లాభం తెలుసుకోండి.">really earned.</em></h1>
+<p class="lead" data-en="True profit per SKU for Meesho and Flipkart sellers, after commission, shipping, returns and ads. Find loss-making products and charges you may be able to claim back." data-te="మీషో, ఫ్లిప్‌కార్ట్ సెల్లర్ల కోసం కమిషన్, షిప్పింగ్, రిటర్న్స్, యాడ్స్ తర్వాత SKU వారీ నిజమైన లాభం. నష్టంలో ఉన్న ప్రొడక్ట్‌లు, తిరిగి క్లెయిమ్ చేయగల ఛార్జీలు కనుగొనండి.">True profit per SKU for Meesho and Flipkart sellers, after commission, shipping, returns and ads. Find loss-making products and charges you may be able to claim back.</p>
 <div class="cta">
 <a class="btn" href="#join" data-en="Request a free profit check" data-te="ఉచిత లాభ పరిశీలన కోసం అభ్యర్థించండి">Request a free profit check</a>
 <a class="btn ghost" href="#how" data-en="See how it works" data-te="ఎలా పనిచేస్తుందో చూడండి">See how it works</a>
 </div>
-<p class="note" data-en="Early pilot. We are not affiliated with Meesho, Flipkart or Amazon." data-te="ఇది ప్రారంభ పైలట్. మేము మీషో, ఫ్లిప్‌కార్ట్ లేదా అమెజాన్‌తో సంబంధం ఉన్నవారం కాదు.">Early pilot. We are not affiliated with Meesho, Flipkart or Amazon.</p>
+<div class="trust">
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span data-en="No passwords or API keys" data-te="పాస్‌వర్డ్‌లు, API కీలు వద్దు">No passwords or API keys</span></span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span data-en="Buyer data removed on arrival" data-te="కొనుగోలుదారుల డేటా తొలగింపు">Buyer data removed on arrival</span></span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span data-en="English and Telugu reports" data-te="ఇంగ్లీష్, తెలుగు రిపోర్టులు">English and Telugu reports</span></span>
 </div>
 </div>
 
-<section id="problem">
-<div class="wrap">
-<h2 data-en="A sale is not the same as a profit" data-te="అమ్మకం అంటే లాభం కాదు">A sale is not the same as a profit</h2>
-<p class="sub" data-en="Fees, returns, RTO shipping and ad spend change from month to month. Payment files are long and hard to read, so many sellers never see which products lose money." data-te="ఫీజులు, రిటర్న్స్, RTO షిప్పింగ్, యాడ్ ఖర్చులు ప్రతి నెల మారుతుంటాయి. పేమెంట్ ఫైళ్లు పెద్దవిగా, చదవడం కష్టంగా ఉండటంతో ఏ ప్రొడక్ట్ నష్టంలో ఉందో చాలామంది సెల్లర్లకు తెలియదు.">Fees, returns, RTO shipping and ad spend change from month to month. Payment files are long and hard to read, so many sellers never see which products lose money.</p>
-<div class="grid">
-<div class="card"><h3 data-en="True profit per SKU" data-te="SKU వారీ నిజమైన లాభం">True profit per SKU</h3><p data-en="Net profit after commission, shipping, GST, returns and ad cost, based on your own cost price." data-te="మీ కొనుగోలు ధర ఆధారంగా కమిషన్, షిప్పింగ్, GST, రిటర్న్స్, యాడ్ ఖర్చు తర్వాత నికర లాభం.">Net profit after commission, shipping, GST, returns and ad cost, based on your own cost price.</p></div>
-<div class="card"><h3 data-en="Return and RTO losses" data-te="రిటర్న్, RTO నష్టాలు">Return and RTO losses</h3><p data-en="See which products and pincodes send the most returns, and what they cost you." data-te="ఏ ప్రొడక్ట్‌లు, ఏ పిన్‌కోడ్‌ల నుంచి ఎక్కువ రిటర్న్స్ వస్తున్నాయో, వాటి ఖర్చు ఎంతో చూడండి.">See which products and pincodes send the most returns, and what they cost you.</p></div>
-<div class="card"><h3 data-en="Deductions to check" data-te="పరిశీలించాల్సిన మినహాయింపులు">Deductions to check</h3><p data-en="A list of charges that look wrong or short-paid, so you can raise a claim before the window closes." data-te="తప్పుగా లేదా తక్కువగా చెల్లించినట్లు కనిపించే ఛార్జీల జాబితా, గడువు ముగిసేలోపు క్లెయిమ్ చేయడానికి.">A list of charges that look wrong or short-paid, so you can raise a claim before the window closes.</p></div>
+<div class="mock" role="img" aria-label="Sample profit dashboard showing profit per product">
+<div class="mock-bar"><i></i><i></i><i></i><b>Profit by SKU &middot; sample</b></div>
+<div class="mock-body">
+<div class="kpis">
+<div class="kpi"><small>Net profit</small><strong class="up">&#8377;1,24,500</strong></div>
+<div class="kpi"><small>Return loss</small><strong class="dn">&#8377;38,200</strong></div>
+<div class="kpi"><small>Items to check</small><strong>14</strong></div>
 </div>
-</div>
-</section>
-
-<section id="how" class="alt">
-<div class="wrap">
-<h2 data-en="How the pilot works" data-te="పైలట్ ఎలా పనిచేస్తుంది">How the pilot works</h2>
-<p class="sub" data-en="No passwords and no API keys. You download your own reports from your seller panel and we do the sums." data-te="పాస్‌వర్డ్‌లు, API కీలు అవసరం లేదు. మీ సెల్లర్ ప్యానెల్ నుంచి మీ రిపోర్టులు డౌన్‌లోడ్ చేయండి, లెక్కలు మేము చేస్తాము.">No passwords and no API keys. You download your own reports from your seller panel and we do the sums.</p>
-<div class="grid">
-<div class="card"><span class="num">1</span><h3 data-en="Tell us about your business" data-te="మీ వ్యాపారం గురించి చెప్పండి">Tell us about your business</h3><p data-en="Fill the short form below. We call to confirm that the pilot suits you." data-te="కింది చిన్న ఫారం నింపండి. పైలట్ మీకు సరిపోతుందో లేదో కాల్ చేసి నిర్ధారిస్తాము.">Fill the short form below. We call to confirm that the pilot suits you.</p></div>
-<div class="card"><span class="num">2</span><h3 data-en="Share reports, with your consent" data-te="మీ అనుమతితో రిపోర్టులు ఇవ్వండి">Share reports, with your consent</h3><p data-en="After we agree terms with you, you send your payment and return reports. Buyer names, phones and addresses are removed on arrival." data-te="నిబంధనలు అంగీకరించిన తర్వాత మీ పేమెంట్, రిటర్న్ రిపోర్టులు పంపండి. కొనుగోలుదారుల పేర్లు, ఫోన్లు, చిరునామాలు అందిన వెంటనే తొలగిస్తాము.">After we agree terms with you, you send your payment and return reports. Buyer names, phones and addresses are removed on arrival.</p></div>
-<div class="card"><span class="num">3</span><h3 data-en="Get a clear report" data-te="స్పష్టమైన రిపోర్టు పొందండి">Get a clear report</h3><p data-en="Profit per SKU, return losses and items to check, in English and Telugu, and a call to walk through it." data-te="SKU వారీ లాభం, రిటర్న్ నష్టాలు, పరిశీలించాల్సిన అంశాలు ఇంగ్లీష్, తెలుగులో, వివరించడానికి ఒక కాల్.">Profit per SKU, return losses and items to check, in English and Telugu, and a call to walk through it.</p></div>
-</div>
-<p class="note" data-en="Reports are checked by our team during the pilot. Figures are provisional until return windows close." data-te="పైలట్ సమయంలో రిపోర్టులను మా బృందం పరిశీలిస్తుంది. రిటర్న్ గడువులు ముగిసేవరకు గణాంకాలు తాత్కాలికమే.">Reports are checked by our team during the pilot. Figures are provisional until return windows close.</p>
-</div>
-</section>
-
-<section id="who">
-<div class="wrap">
-<h2 data-en="Who the pilot is for" data-te="పైలట్ ఎవరి కోసం">Who the pilot is for</h2>
-<table>
-<thead><tr><th data-en="Good fit" data-te="సరిపోయేవారు">Good fit</th><th data-en="Not yet" data-te="ఇంకా కాదు">Not yet</th></tr></thead>
+<table class="mtable">
+<thead><tr><th>Product</th><th class="num">Orders</th><th class="num">Returns</th><th>Profit / order</th><th></th></tr></thead>
 <tbody>
-<tr><td data-en="Sellers on Meesho or Flipkart, or both" data-te="మీషో లేదా ఫ్లిప్‌కార్ట్, లేదా రెండింటిలో అమ్మే సెల్లర్లు">Sellers on Meesho or Flipkart, or both</td><td data-en="Amazon-only sellers (planned later)" data-te="అమెజాన్‌లో మాత్రమే అమ్మేవారు (తర్వాత ప్లాన్ చేస్తున్నాం)">Amazon-only sellers (planned later)</td></tr>
-<tr><td data-en="A few hundred orders a month or more" data-te="నెలకు కొన్ని వందల ఆర్డర్లు లేదా అంతకంటే ఎక్కువ">A few hundred orders a month or more</td><td data-en="Quick commerce brand analytics (see below)" data-te="క్విక్ కామర్స్ బ్రాండ్ అనలిటిక్స్ (కింద చూడండి)">Quick commerce brand analytics (see below)</td></tr>
-<tr><td data-en="Willing to share your own reports and cost prices" data-te="మీ రిపోర్టులు, కొనుగోలు ధరలు పంచుకోవడానికి సిద్ధంగా ఉన్నవారు">Willing to share your own reports and cost prices</td><td data-en="Automatic keyword or competitor research" data-te="ఆటోమేటిక్ కీవర్డ్ లేదా పోటీదారుల పరిశోధన">Automatic keyword or competitor research</td></tr>
+<tr><td>Cotton kurti set A</td><td class="num">420</td><td class="num">12%</td><td><div class="bar"><span style="width:78%;background:#10b981"></span></div></td><td class="num"><span class="tag good">&#8377;46</span></td></tr>
+<tr><td>Kids tee pack C</td><td class="num">540</td><td class="num">9%</td><td><div class="bar"><span style="width:44%;background:#10b981"></span></div></td><td class="num"><span class="tag good">&#8377;22</span></td></tr>
+<tr><td>Earring set D</td><td class="num">275</td><td class="num">24%</td><td><div class="bar"><span style="width:14%;background:#f59e0b"></span></div></td><td class="num"><span class="tag mid">&#8377;6</span></td></tr>
+<tr><td>Designer saree B</td><td class="num">310</td><td class="num">31%</td><td><div class="bar"><span style="width:30%;background:#ef4444"></span></div></td><td class="num"><span class="tag bad">&minus;&#8377;18</span></td></tr>
 </tbody>
 </table>
 </div>
-</section>
+<div class="samplenote">Illustrative sample data, not a real seller.</div>
+</div>
+</div>
+</div>
 
-<section id="brands" class="alt">
+<div class="strip">
 <div class="wrap">
-<h2 data-en="For brands: what should we launch on quick commerce?" data-te="బ్రాండ్‌ల కోసం: క్విక్ కామర్స్‌లో ఏ ప్రొడక్ట్ లాంచ్ చేయాలి?">For brands: what should we launch on quick commerce?</h2>
-<p class="sub" data-en="We are testing a research service that ranks product ideas using search demand, competitor prices, customer complaints and margins. First focus: hair accessories on Blinkit. It is in early validation and uses only data we are permitted to use." data-te="సెర్చ్ డిమాండ్, పోటీదారుల ధరలు, కస్టమర్ ఫిర్యాదులు, మార్జిన్ల ఆధారంగా ప్రొడక్ట్ ఐడియాలను ర్యాంక్ చేసే రీసెర్చ్ సేవను పరీక్షిస్తున్నాం. మొదటి దృష్టి: బ్లింకిట్‌లో హెయిర్ యాక్సెసరీస్. ఇది ప్రారంభ దశలో ఉంది, అనుమతి ఉన్న డేటాను మాత్రమే ఉపయోగిస్తాం.">We are testing a research service that ranks product ideas using search demand, competitor prices, customer complaints and margins. First focus: hair accessories on Blinkit. It is in early validation and uses only data we are permitted to use.</p>
-<a class="btn ghost" href="#join" data-en="Ask about the brand report" data-te="బ్రాండ్ రిపోర్ట్ గురించి అడగండి">Ask about the brand report</a>
+<span><b>Built for</b> Meesho and Flipkart sellers</span>
+<span><b>Based in</b> Visakhapatnam</span>
+<span><b>Pilot</b> Andhra Pradesh and Telangana</span>
+<span><b>Not affiliated</b> with any marketplace</span>
+</div>
+</div>
+
+<!-- PROFIT -->
+<section id="profit">
+<div class="wrap two">
+<div>
+<div class="eyebrow" data-en="Why profit, not sales" data-te="అమ్మకాలు కాదు, లాభం ఎందుకు">Why profit, not sales</div>
+<h2 data-en="A sale is not the same as a profit." data-te="అమ్మకం అంటే లాభం కాదు.">A sale is not the same as a profit.</h2>
+<p class="sub" data-en="Fees, returns, RTO shipping and ad spend change from month to month. Payment files are long and hard to read, so many sellers never see which products lose money." data-te="ఫీజులు, రిటర్న్స్, RTO షిప్పింగ్, యాడ్ ఖర్చులు ప్రతి నెల మారుతుంటాయి. పేమెంట్ ఫైళ్లు పెద్దవిగా, చదవడం కష్టంగా ఉండటంతో ఏ ప్రొడక్ట్ నష్టంలో ఉందో చాలామందికి తెలియదు.">Fees, returns, RTO shipping and ad spend change from month to month. Payment files are long and hard to read, so many sellers never see which products lose money.</p>
+<p style="margin-top:22px"><a class="btn dark" href="#join" data-en="See my real numbers" data-te="నా అసలు లెక్కలు చూడండి">See my real numbers</a></p>
+</div>
+<div class="wf" role="img" aria-label="Illustrative example: a Rs 400 order leaves Rs 50 profit">
+<h3>Where a &#8377;400 sale goes</h3>
+<div class="cap">Illustrative example with made-up numbers per order</div>
+<div class="row"><span>Selling price</span><div class="t"><span style="left:0;width:100%;background:#cbd5e1"></span></div><span class="v">&#8377;400</span></div>
+<div class="row"><span>Marketplace fees</span><div class="t"><span style="left:88%;width:12%;background:#fca5a5"></span></div><span class="v neg">&minus;&#8377;48</span></div>
+<div class="row"><span>Shipping</span><div class="t"><span style="left:73%;width:15%;background:#fca5a5"></span></div><span class="v neg">&minus;&#8377;60</span></div>
+<div class="row"><span>Returns and RTO</span><div class="t"><span style="left:60%;width:13%;background:#fca5a5"></span></div><span class="v neg">&minus;&#8377;52</span></div>
+<div class="row"><span>Ad cost</span><div class="t"><span style="left:50%;width:10%;background:#fca5a5"></span></div><span class="v neg">&minus;&#8377;40</span></div>
+<div class="row"><span>Product cost</span><div class="t"><span style="left:12.5%;width:37.5%;background:#fca5a5"></span></div><span class="v neg">&minus;&#8377;150</span></div>
+<div class="row total"><span>Real profit</span><div class="t"><span style="left:0;width:12.5%;background:#10b981"></span></div><span class="v pos">&#8377;50</span></div>
+</div>
 </div>
 </section>
 
-<section id="join">
+<!-- FEATURES -->
+<section id="features" class="alt">
+<div class="wrap">
+<div class="eyebrow" data-en="What you get" data-te="మీకు లభించేవి">What you get</div>
+<h2 data-en="Clear answers from your own reports." data-te="మీ స్వంత రిపోర్టుల నుంచి స్పష్టమైన సమాధానాలు.">Clear answers from your own reports.</h2>
+<p class="sub" data-en="Built around the questions small sellers ask every month." data-te="చిన్న సెల్లర్లు ప్రతి నెల అడిగే ప్రశ్నల చుట్టూ రూపొందించబడింది.">Built around the questions small sellers ask every month.</p>
+<div class="bento">
+<div class="cell c4">
+<div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+<h3 data-en="True profit per SKU" data-te="SKU వారీ నిజమైన లాభం">True profit per SKU</h3>
+<p data-en="Net profit after commission, shipping, GST, returns and ad cost, using your own cost price. See your best and worst products in one list." data-te="మీ కొనుగోలు ధరతో కమిషన్, షిప్పింగ్, GST, రిటర్న్స్, యాడ్ ఖర్చు తర్వాత నికర లాభం. మీ ఉత్తమ, చెత్త ప్రొడక్ట్‌లు ఒకే జాబితాలో.">Net profit after commission, shipping, GST, returns and ad cost, using your own cost price. See your best and worst products in one list.</p>
+<div class="mini chips"><span class="chip">Per order</span><span class="chip">Per SKU</span><span class="chip">Per marketplace</span><span class="chip">Per month</span></div>
+</div>
+<div class="cell c2">
+<div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></div>
+<h3 data-en="Return and RTO losses" data-te="రిటర్న్, RTO నష్టాలు">Return and RTO losses</h3>
+<p data-en="Which products and pincodes send back the most parcels, and what that costs." data-te="ఏ ప్రొడక్ట్‌లు, పిన్‌కోడ్‌ల నుంచి ఎక్కువ పార్సిళ్లు వెనక్కి వస్తున్నాయి, ఖర్చు ఎంత.">Which products and pincodes send back the most parcels, and what that costs.</p>
+</div>
+<div class="cell c2">
+<div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+<h3 data-en="Deductions to check" data-te="పరిశీలించాల్సిన మినహాయింపులు">Deductions to check</h3>
+<p data-en="Charges that look wrong or short-paid, listed with dates so you can raise a claim in time." data-te="తప్పుగా లేదా తక్కువగా చెల్లించినట్లు కనిపించే ఛార్జీలు, తేదీలతో, సమయానికి క్లెయిమ్ చేయడానికి.">Charges that look wrong or short-paid, listed with dates so you can raise a claim in time.</p>
+</div>
+<div class="cell c2">
+<div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div>
+<h3 data-en="One view, two marketplaces" data-te="ఒకే వ్యూ, రెండు మార్కెట్‌ప్లేస్‌లు">One view, two marketplaces</h3>
+<p data-en="Meesho and Flipkart side by side, tied back to your bank payout." data-te="మీషో, ఫ్లిప్‌కార్ట్ పక్కపక్కనే, మీ బ్యాంక్ పేఅవుట్‌తో సరిపోల్చి.">Meesho and Flipkart side by side, tied back to your bank payout.</p>
+</div>
+<div class="cell c2">
+<div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a3 3 0 01-3 3H8l-5 4V6a3 3 0 013-3h12a3 3 0 013 3z"/></svg></div>
+<h3 data-en="Reports in English and Telugu" data-te="ఇంగ్లీష్, తెలుగులో రిపోర్టులు">Reports in English and Telugu</h3>
+<p data-en="Plain-language explanations and a walkthrough call. WhatsApp summaries are planned after the pilot." data-te="సరళమైన వివరణలు, వివరించే కాల్. WhatsApp సారాంశాలు పైలట్ తర్వాత ప్లాన్ చేస్తున్నాం.">Plain-language explanations and a walkthrough call. WhatsApp summaries are planned after the pilot.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+<div class="wrap">
+<div class="eyebrow" data-en="How the pilot works" data-te="పైలట్ ఎలా పనిచేస్తుంది">How the pilot works</div>
+<h2 data-en="From payment file to profit in three steps." data-te="పేమెంట్ ఫైల్ నుంచి లాభం వరకు మూడు దశల్లో.">From payment file to profit in three steps.</h2>
+<p class="sub" data-en="You download your own reports from your seller panel. We do the sums." data-te="మీ సెల్లర్ ప్యానెల్ నుంచి మీ రిపోర్టులు మీరే డౌన్‌లోడ్ చేయండి. లెక్కలు మేము చేస్తాము.">You download your own reports from your seller panel. We do the sums.</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3 data-en="Tell us about your business" data-te="మీ వ్యాపారం గురించి చెప్పండి">Tell us about your business</h3><p data-en="Fill the short form. We call to confirm that the pilot suits you." data-te="చిన్న ఫారం నింపండి. పైలట్ మీకు సరిపోతుందో లేదో కాల్ చేసి నిర్ధారిస్తాము.">Fill the short form. We call to confirm that the pilot suits you.</p></div>
+<div class="step"><div class="n">2</div><h3 data-en="Share reports, with your consent" data-te="మీ అనుమతితో రిపోర్టులు ఇవ్వండి">Share reports, with your consent</h3><p data-en="After we agree terms, you send payment and return reports. Buyer names, phones and addresses are removed on arrival." data-te="నిబంధనలు అంగీకరించాక పేమెంట్, రిటర్న్ రిపోర్టులు పంపండి. కొనుగోలుదారుల పేర్లు, ఫోన్లు, చిరునామాలు అందగానే తొలగిస్తాము.">After we agree terms, you send payment and return reports. Buyer names, phones and addresses are removed on arrival.</p></div>
+<div class="step"><div class="n">3</div><h3 data-en="Get a clear report" data-te="స్పష్టమైన రిపోర్టు పొందండి">Get a clear report</h3><p data-en="Profit per SKU, return losses and items to check, plus a call to walk through it. Figures are provisional until return windows close." data-te="SKU వారీ లాభం, రిటర్న్ నష్టాలు, పరిశీలించాల్సిన అంశాలు, వివరించడానికి కాల్. రిటర్న్ గడువులు ముగిసేవరకు గణాంకాలు తాత్కాలికం.">Profit per SKU, return losses and items to check, plus a call to walk through it. Figures are provisional until return windows close.</p></div>
+</div>
+</div>
+</section>
+
+<!-- WHO -->
+<section class="alt">
+<div class="wrap">
+<div class="eyebrow" data-en="Who it is for" data-te="ఎవరి కోసం">Who it is for</div>
+<h2 data-en="Is the pilot right for you?" data-te="పైలట్ మీకు సరిపోతుందా?">Is the pilot right for you?</h2>
+<div class="fit">
+<div class="fitcard yes">
+<h3 data-en="Good fit" data-te="సరిపోయేవారు">Good fit</h3>
+<ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span data-en="Sellers on Meesho or Flipkart, or both" data-te="మీషో లేదా ఫ్లిప్‌కార్ట్, లేదా రెండింటిలో అమ్మే సెల్లర్లు">Sellers on Meesho or Flipkart, or both</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span data-en="A few hundred orders a month or more" data-te="నెలకు కొన్ని వందల ఆర్డర్లు లేదా అంతకంటే ఎక్కువ">A few hundred orders a month or more</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span data-en="Willing to share your own reports and cost prices" data-te="మీ రిపోర్టులు, కొనుగోలు ధరలు పంచుకోవడానికి సిద్ధంగా ఉన్నవారు">Willing to share your own reports and cost prices</span></li>
+</ul>
+</div>
+<div class="fitcard no">
+<h3 data-en="Not yet" data-te="ఇంకా కాదు">Not yet</h3>
+<ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg><span data-en="Amazon-only sellers (planned later)" data-te="అమెజాన్‌లో మాత్రమే అమ్మేవారు (తర్వాత ప్లాన్)">Amazon-only sellers (planned later)</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg><span data-en="Automatic keyword or competitor research" data-te="ఆటోమేటిక్ కీవర్డ్ లేదా పోటీదారుల పరిశోధన">Automatic keyword or competitor research</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12"/></svg><span data-en="Live dashboards through marketplace logins" data-te="మార్కెట్‌ప్లేస్ లాగిన్‌ల ద్వారా లైవ్ డ్యాష్‌బోర్డ్‌లు">Live dashboards through marketplace logins</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands" class="dark">
 <div class="wrap two">
 <div>
-<h2 data-en="Join the pilot" data-te="పైలట్‌లో చేరండి">Join the pilot</h2>
-<p class="sub" data-en="Tell us a little about your business. We will call you within a few working days. Places in the pilot are limited." data-te="మీ వ్యాపారం గురించి కొంత చెప్పండి. కొన్ని పనిదినాల్లో మీకు కాల్ చేస్తాము. పైలట్‌లో స్థానాలు పరిమితం.">Tell us a little about your business. We will call you within a few working days. Places in the pilot are limited.</p>
-<p><span data-en="We use your details only to contact you about the pilot." data-te="పైలట్ గురించి సంప్రదించడానికి మాత్రమే మీ వివరాలు ఉపయోగిస్తాము.">We use your details only to contact you about the pilot.</span> <a href="/privacy.html" data-en="Privacy Notice" data-te="గోప్యతా నోటీసు">Privacy Notice</a></p>
+<div class="eyebrow" data-en="For brands" data-te="బ్రాండ్‌ల కోసం">For brands</div>
+<h2 data-en="What should we launch on quick commerce?" data-te="క్విక్ కామర్స్‌లో ఏది లాంచ్ చేయాలి?">What should we launch on quick commerce?</h2>
+<p class="sub" data-en="We are testing a research service that ranks product ideas using search demand, competitor prices, customer complaints and margins. First focus: hair accessories on Blinkit. Early validation, using only data we are permitted to use." data-te="సెర్చ్ డిమాండ్, పోటీదారుల ధరలు, కస్టమర్ ఫిర్యాదులు, మార్జిన్ల ఆధారంగా ప్రొడక్ట్ ఐడియాలను ర్యాంక్ చేసే రీసెర్చ్ సేవను పరీక్షిస్తున్నాం. మొదటి దృష్టి: బ్లింకిట్‌లో హెయిర్ యాక్సెసరీస్. ప్రారంభ దశ, అనుమతి ఉన్న డేటా మాత్రమే.">We are testing a research service that ranks product ideas using search demand, competitor prices, customer complaints and margins. First focus: hair accessories on Blinkit. Early validation, using only data we are permitted to use.</p>
+<p style="margin-top:24px"><a class="btn" href="#join" data-en="Ask about the brand report" data-te="బ్రాండ్ రిపోర్ట్ గురించి అడగండి">Ask about the brand report</a></p>
+</div>
+<div class="score" role="img" aria-label="How the opportunity score is weighted">
+<h3>How an opportunity is scored (0 to 100)</h3>
+<div class="sr"><span>Demand</span><div class="t"><span style="width:100%"></span></div><b>20%</b></div>
+<div class="sr"><span>Profitability</span><div class="t"><span style="width:100%"></span></div><b>20%</b></div>
+<div class="sr"><span>Dissatisfaction</span><div class="t"><span style="width:75%"></span></div><b>15%</b></div>
+<div class="sr"><span>Conversion</span><div class="t"><span style="width:50%"></span></div><b>10%</b></div>
+<div class="sr"><span>Competition</span><div class="t"><span style="width:50%"></span></div><b>10%</b></div>
+<div class="sr"><span>Fixability</span><div class="t"><span style="width:50%"></span></div><b>10%</b></div>
+<div class="sr"><span>Growth, repeat, fit</span><div class="t"><span style="width:75%"></span></div><b>15%</b></div>
+<div class="fine">Experimental scoring method under test. Missing data is labelled, not guessed.</div>
+</div>
+</div>
+</section>
+
+<!-- JOIN -->
+<section id="join">
+<div class="wrap formwrap">
+<div>
+<div class="eyebrow" data-en="Join the pilot" data-te="పైలట్‌లో చేరండి">Join the pilot</div>
+<h2 data-en="Get your free profit check." data-te="మీ ఉచిత లాభ పరిశీలన పొందండి.">Get your free profit check.</h2>
+<p class="sub" data-en="Tell us a little about your business. We call within a few working days. Places are limited." data-te="మీ వ్యాపారం గురించి కొంత చెప్పండి. కొన్ని పనిదినాల్లో కాల్ చేస్తాము. స్థానాలు పరిమితం.">Tell us a little about your business. We call within a few working days. Places are limited.</p>
+<ul class="perks">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span data-en="Nothing is charged when you submit this form" data-te="ఈ ఫారం సమర్పించినప్పుడు ఏ ఛార్జీ ఉండదు">Nothing is charged when you submit this form</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span data-en="We never ask for marketplace passwords" data-te="మార్కెట్‌ప్లేస్ పాస్‌వర్డ్‌లు ఎప్పుడూ అడగము">We never ask for marketplace passwords</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span data-en="Your details are used only to contact you about the pilot" data-te="పైలట్ గురించి సంప్రదించడానికి మాత్రమే మీ వివరాలు ఉపయోగిస్తాము">Your details are used only to contact you about the pilot</span></li>
+</ul>
+<p style="margin-top:18px;font-size:14px"><a href="/privacy.html" data-en="Read the Privacy Notice" data-te="గోప్యతా నోటీసు చదవండి">Read the Privacy Notice</a></p>
 </div>
 <form name="pilot-request" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field">
 <input type="hidden" name="form-name" value="pilot-request">
 <p class="hp"><label>Do not fill this in: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-<label for="name" data-en="Your name" data-te="మీ పేరు">Your name</label>
-<input id="name" name="name" required autocomplete="name">
-<label for="phone" data-en="Mobile number (WhatsApp preferred)" data-te="మొబైల్ నంబర్ (WhatsApp ఉంటే మంచిది)">Mobile number (WhatsApp preferred)</label>
-<input id="phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9+ ]{10,15}">
-<label for="city" data-en="City" data-te="నగరం">City</label>
-<input id="city" name="city" required autocomplete="address-level2">
-<label for="interest" data-en="I am interested in" data-te="నాకు ఆసక్తి ఉన్నది">I am interested in</label>
-<select id="interest" name="interest" required>
-<option value="seller-profit">Profit check for my Meesho/Flipkart store</option>
-<option value="brand-report">Quick commerce brand report</option>
-<option value="both">Both</option>
-</select>
-<label for="platforms" data-en="Where do you sell?" data-te="మీరు ఎక్కడ అమ్ముతున్నారు?">Where do you sell?</label>
-<select id="platforms" name="platforms">
-<option value="meesho">Meesho</option>
-<option value="flipkart">Flipkart</option>
-<option value="meesho-flipkart">Meesho and Flipkart</option>
-<option value="amazon-also">Amazon also</option>
-<option value="quick-commerce">Quick commerce</option>
-<option value="other">Other</option>
-</select>
-<label for="orders" data-en="Orders per month (approx.)" data-te="నెలకు ఆర్డర్లు (సుమారుగా)">Orders per month (approx.)</label>
-<select id="orders" name="orders">
-<option value="under-100">Under 100</option>
-<option value="100-500">100 to 500</option>
-<option value="500-2000">500 to 2,000</option>
-<option value="over-2000">Over 2,000</option>
-</select>
+<div class="grid2">
+<div><label for="name" data-en="Your name" data-te="మీ పేరు">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+<div><label for="phone" data-en="Mobile (WhatsApp preferred)" data-te="మొబైల్ (WhatsApp ఉంటే మంచిది)">Mobile (WhatsApp preferred)</label><input id="phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9+ ]{10,15}"></div>
+<div><label for="city" data-en="City" data-te="నగరం">City</label><input id="city" name="city" required autocomplete="address-level2"></div>
+<div><label for="orders" data-en="Orders per month (approx.)" data-te="నెలకు ఆర్డర్లు (సుమారుగా)">Orders per month (approx.)</label>
+<select id="orders" name="orders"><option value="under-100">Under 100</option><option value="100-500">100 to 500</option><option value="500-2000">500 to 2,000</option><option value="over-2000">Over 2,000</option></select></div>
+<div><label for="interest" data-en="I am interested in" data-te="నాకు ఆసక్తి ఉన్నది">I am interested in</label>
+<select id="interest" name="interest" required><option value="seller-profit">Profit check for my store</option><option value="brand-report">Quick commerce brand report</option><option value="both">Both</option></select></div>
+<div><label for="platforms" data-en="Where do you sell?" data-te="మీరు ఎక్కడ అమ్ముతున్నారు?">Where do you sell?</label>
+<select id="platforms" name="platforms"><option value="meesho">Meesho</option><option value="flipkart">Flipkart</option><option value="meesho-flipkart">Meesho and Flipkart</option><option value="amazon-also">Amazon also</option><option value="quick-commerce">Quick commerce</option><option value="other">Other</option></select></div>
+</div>
 <label class="check"><input type="checkbox" name="consent" value="yes" required><span data-en="I agree that you may contact me about the pilot by phone or WhatsApp, as described in the Privacy Notice." data-te="గోప్యతా నోటీసులో వివరించిన విధంగా పైలట్ గురించి ఫోన్ లేదా WhatsApp ద్వారా నన్ను సంప్రదించడానికి అంగీకరిస్తున్నాను.">I agree that you may contact me about the pilot by phone or WhatsApp, as described in the Privacy Notice.</span></label>
 <div class="warn" data-en="Please do not enter passwords, bank details or customer information in this form." data-te="దయచేసి ఈ ఫారంలో పాస్‌వర్డ్‌లు, బ్యాంక్ వివరాలు, కస్టమర్ వివరాలు నమోదు చేయవద్దు.">Please do not enter passwords, bank details or customer information in this form.</div>
-<p><button class="btn" type="submit" data-en="Request a call" data-te="కాల్ కోసం అభ్యర్థించండి">Request a call</button></p>
+<button class="btn" type="submit" data-en="Request a call" data-te="కాల్ కోసం అభ్యర్థించండి">Request a call</button>
 </form>
 </div>
 </section>
 
+<!-- FAQ -->
 <section id="faq" class="alt">
-<div class="wrap">
-<h2 data-en="Questions" data-te="ప్రశ్నలు">Questions</h2>
-<details><summary data-en="Do you need my Meesho or Flipkart password?" data-te="నా మీషో/ఫ్లిప్‌కార్ట్ పాస్‌వర్డ్ కావాలా?">Do you need my Meesho or Flipkart password?</summary><p data-en="No. We never ask for passwords or API keys. You download reports yourself, and only share them after agreeing terms with us." data-te="వద్దు. మేము పాస్‌వర్డ్‌లు, API కీలు అడగము. మీరే రిపోర్టులు డౌన్‌లోడ్ చేసి, మాతో నిబంధనలు అంగీకరించిన తర్వాత మాత్రమే పంచుకోండి.">No. We never ask for passwords or API keys. You download reports yourself, and only share them after agreeing terms with us.</p></details>
+<div class="wrap" style="max-width:820px">
+<div class="eyebrow" data-en="FAQ" data-te="ప్రశ్నలు">FAQ</div>
+<h2 data-en="Questions sellers ask." data-te="సెల్లర్లు అడిగే ప్రశ్నలు.">Questions sellers ask.</h2>
+<div style="margin-top:28px">
+<details><summary data-en="Do you need my Meesho or Flipkart password?" data-te="నా మీషో/ఫ్లిప్‌కార్ట్ పాస్‌వర్డ్ కావాలా?">Do you need my Meesho or Flipkart password?</summary><p data-en="No. We never ask for passwords or API keys. You download reports yourself, and share them only after agreeing terms with us." data-te="వద్దు. మేము పాస్‌వర్డ్‌లు, API కీలు అడగము. మీరే రిపోర్టులు డౌన్‌లోడ్ చేసి, మాతో నిబంధనలు అంగీకరించాకే పంచుకోండి.">No. We never ask for passwords or API keys. You download reports yourself, and share them only after agreeing terms with us.</p></details>
 <details><summary data-en="What happens to my customers' data?" data-te="నా కస్టమర్ల డేటా ఏమవుతుంది?">What happens to my customers' data?</summary><p data-en="Buyer names, phone numbers and addresses are removed when files arrive and are not stored. We keep your files only as long as needed for the pilot and delete them on request." data-te="కొనుగోలుదారుల పేర్లు, ఫోన్ నంబర్లు, చిరునామాలు ఫైళ్లు అందగానే తొలగిస్తాము, నిల్వ చేయము. పైలట్‌కు అవసరమైనంత కాలమే మీ ఫైళ్లు ఉంచి, అడిగితే తొలగిస్తాము.">Buyer names, phone numbers and addresses are removed when files arrive and are not stored. We keep your files only as long as needed for the pilot and delete them on request.</p></details>
 <details><summary data-en="How much does it cost?" data-te="ఖర్చు ఎంత?">How much does it cost?</summary><p data-en="Pricing will be confirmed with pilot sellers. Nothing is charged when you submit the form." data-te="ధరలను పైలట్ సెల్లర్లతో కలిసి నిర్ణయిస్తాము. ఫారం సమర్పించినప్పుడు ఏ ఛార్జీ ఉండదు.">Pricing will be confirmed with pilot sellers. Nothing is charged when you submit the form.</p></details>
 <details><summary data-en="Will you guarantee that I recover money?" data-te="డబ్బు తిరిగి వస్తుందని హామీ ఇస్తారా?">Will you guarantee that I recover money?</summary><p data-en="No. We show charges that look wrong. Whether a claim succeeds is decided by the marketplace." data-te="లేదు. తప్పుగా కనిపించే ఛార్జీలను చూపిస్తాము. క్లెయిమ్ విజయవంతం అవుతుందా లేదా అనేది మార్కెట్‌ప్లేస్ నిర్ణయిస్తుంది.">No. We show charges that look wrong. Whether a claim succeeds is decided by the marketplace.</p></details>
 <details><summary data-en="Which marketplaces do you support?" data-te="ఏ మార్కెట్‌ప్లేస్‌లకు సపోర్ట్ ఉంది?">Which marketplaces do you support?</summary><p data-en="The pilot starts with one marketplace report format and adds Meesho and Flipkart in turn. Amazon comes later." data-te="పైలట్ ఒక మార్కెట్‌ప్లేస్ రిపోర్ట్ ఫార్మాట్‌తో మొదలై, మీషో, ఫ్లిప్‌కార్ట్‌ను వరుసగా చేరుస్తుంది. అమెజాన్ తర్వాత వస్తుంది.">The pilot starts with one marketplace report format and adds Meesho and Flipkart in turn. Amazon comes later.</p></details>
+</div>
+</div>
+</section>
+
+<!-- CTA BAND -->
+<section style="padding-top:64px">
+<div class="wrap">
+<div class="band">
+<h2 data-en="Find out which products really make money." data-te="ఏ ప్రొడక్ట్‌లు నిజంగా లాభం ఇస్తున్నాయో తెలుసుకోండి.">Find out which products really make money.</h2>
+<p data-en="Join the pilot for Meesho and Flipkart sellers in Andhra Pradesh and Telangana." data-te="ఆంధ్రప్రదేశ్, తెలంగాణలో మీషో, ఫ్లిప్‌కార్ట్ సెల్లర్ల పైలట్‌లో చేరండి.">Join the pilot for Meesho and Flipkart sellers in Andhra Pradesh and Telangana.</p>
+<a class="btn" href="#join" data-en="Request a free profit check" data-te="ఉచిత లాభ పరిశీలన కోసం అభ్యర్థించండి">Request a free profit check</a>
+</div>
 </div>
 </section>
 </main>
 
 <footer>
 <div class="wrap">
-<div><a href="/privacy.html" data-en="Privacy Notice" data-te="గోప్యతా నోటీసు">Privacy Notice</a><a href="/terms.html" data-en="Terms" data-te="నిబంధనలు">Terms</a></div>
-<p class="fine">SellerSense is a working name for an early-stage pilot run from Visakhapatnam, Andhra Pradesh. Meesho, Flipkart, Amazon and Blinkit are trademarks of their owners; we are not affiliated with or endorsed by them. Reports are informational and are not tax, legal or financial advice.</p>
-<p class="fine">&copy; <span id="yr">2026</span> SellerSense</p>
+<div class="fgrid">
+<div>
+<a class="logo" href="#top" style="margin-bottom:12px"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14b8a6"/><path d="M16 44l12-14 8 8 14-18" fill="none" stroke="#04211e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>SellerSense</a>
+<div style="max-width:300px">Profit and returns clarity for marketplace sellers. Early-stage pilot from Visakhapatnam, Andhra Pradesh.</div>
+</div>
+<div><h4>Product</h4><a href="#profit">Why profit</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#brands">For brands</a></div>
+<div><h4>Company</h4><a href="#join">Join the pilot</a><a href="#faq">FAQ</a></div>
+<div><h4>Legal</h4><a href="/privacy.html" data-en="Privacy Notice" data-te="గోప్యతా నోటీసు">Privacy Notice</a><a href="/terms.html" data-en="Terms" data-te="నిబంధనలు">Terms</a></div>
+</div>
+<div class="legal">SellerSense is a working name. Meesho, Flipkart, Amazon and Blinkit are trademarks of their owners; we are not affiliated with or endorsed by them. Dashboard and example figures on this page are illustrative. Reports are informational and are not tax, legal or financial advice.<br>&copy; <span id="yr">2026</span> SellerSense</div>
 </div>
 </footer>
 
@@ -216,13 +484,9 @@ SellerSense
     document.querySelectorAll('[data-en]').forEach(function(el){
       var v=el.getAttribute('data-'+lang);
       if(v&&el.children.length===0){el.textContent=v}
-      else if(v&&el.tagName==='P'){
-        /* paragraph that contains a link: only swap the leading text node */
-        var t=el.firstChild; if(t&&t.nodeType===3){t.nodeValue=v+' '}
-      }
     });
     btn.textContent=lang==='te'?'English':'తెలుగు';
-    var opts={'seller-profit':['Profit check for my Meesho/Flipkart store','నా మీషో/ఫ్లిప్‌కార్ట్ స్టోర్ కోసం లాభ పరిశీలన'],'brand-report':['Quick commerce brand report','క్విక్ కామర్స్ బ్రాండ్ రిపోర్ట్'],'both':['Both','రెండూ']};
+    var opts={'seller-profit':['Profit check for my store','నా స్టోర్ కోసం లాభ పరిశీలన'],'brand-report':['Quick commerce brand report','క్విక్ కామర్స్ బ్రాండ్ రిపోర్ట్'],'both':['Both','రెండూ']};
     document.querySelectorAll('#interest option').forEach(function(o){var p=opts[o.value];if(p)o.textContent=lang==='te'?p[1]:p[0]});
   }
   btn.addEventListener('click',function(){lang=lang==='te'?'en':'te';try{localStorage.setItem('lang',lang)}catch(e){};apply()});
